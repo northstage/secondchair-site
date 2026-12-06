@@ -1,7 +1,116 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>secondchair</title><meta name="description" content="A local-first live assistant for calls and meetings.">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.6 system-ui,sans-serif;background:#faf7f2;color:#1f2a24}main{max-width:32rem;padding:2rem}h1{margin:0 0 .5rem;font-size:2rem}a{color:#2f6b4f}</style></head>
-<body><main><h1>secondchair</h1>
-<p>A second chair for any conversation where you have to answer questions live. Local-first, open source, Apache-2.0.</p>
-<p>The website is coming soon. Until then: <a href="https://github.com/northstage/secondchair">github.com/northstage/secondchair</a>.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>secondchair: a second chair for any conversation</title>
+<meta name="description" content="An open source assistant for live calls and meetings. It listens with consent, shows a visible Listening state, runs on your machine and helps you answer questions as they come.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="secondchair: a second chair for any conversation">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://secondchair.northstage.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--font-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--font-serif:"Domine",Georgia,serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--paper:#faf9f5;--surface:#fff;--rule:#e8e6dc;--ink:#1f1e1d;--ink-muted:#5e5d59;--ink-subtle:#6b6862;--link:#1f4fd8;--link-hover:#244a8c;--accent:#0f6a60;--accent-surface:#f1efe6;--accent-rule:#d9d6c9;--on-ink:#faf9f5;--ok:#09672e;--shadow:0 8px 24px -8px oklch(30% .03 60 / .18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#262624;--surface:#30302e;--rule:#45433f;--ink:#ece9e0;--ink-muted:#b5b2a8;--ink-subtle:#8f8c83;--link:#7b9cff;--link-hover:#9dbcf0;--accent:#4fc3b0;--accent-surface:#3a3937;--accent-rule:#55524d;--on-ink:#262624;--ok:oklch(78% .13 150);--shadow:0 8px 24px -8px #000a}}
+:root[data-theme="dark"]{--paper:#262624;--surface:#30302e;--rule:#45433f;--ink:#ece9e0;--ink-muted:#b5b2a8;--ink-subtle:#8f8c83;--link:#7b9cff;--link-hover:#9dbcf0;--accent:#4fc3b0;--accent-surface:#3a3937;--accent-rule:#55524d;--on-ink:#262624;--ok:oklch(78% .13 150);--shadow:0 8px 24px -8px #000a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
+a{color:var(--link);font-weight:500}a:hover{color:var(--link-hover)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font:600 1.25rem var(--font-serif)}
+.brand svg{width:2.25rem;height:2.25rem}
+nav{display:flex;gap:1.25rem;font-size:.9375rem}nav a{text-decoration:none;color:var(--ink-muted)}nav a:hover{color:var(--ink)}
+.themebtn{font:inherit;font-size:.875rem;color:var(--ink-muted);background:transparent;border:1px solid var(--accent-rule);border-radius:.5rem;padding:.25rem .6rem;min-height:2rem;cursor:pointer}.themebtn:hover{color:var(--ink);background:var(--accent-surface)}
+header nav{align-items:center}
+@media(max-width:39.99rem){header nav a:not(:nth-last-child(2)){display:none}}
+.hero{display:grid;gap:2.5rem;padding:3rem 0 4rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.05fr 1fr;padding:5rem 0 6rem}}
+h1{font:600 clamp(1.875rem,1rem + 3.4vw,3.25rem)/1.2 var(--font-serif);letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
+.lead{font:400 1.25rem/1.55 var(--font-serif);color:var(--ink-muted);max-width:34rem;margin:0 0 2rem;text-wrap:pretty}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.25rem;border-radius:.625rem;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--on-ink)}.btn.p:hover{color:var(--on-ink);opacity:.9}.btn.s{background:transparent;color:var(--ink)}.btn.s:hover{background:var(--accent-surface);color:var(--ink)}
+.note{margin:1rem 0 0;color:var(--ink-subtle);font-size:.875rem}
+/* the mock, drawn from scratch with made-up content */
+.mock{background:var(--surface);border:1px solid var(--rule);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-bottom:1px solid var(--rule);font-size:.875rem;color:var(--ink-muted)}
+.listen{display:inline-flex;align-items:center;gap:.5rem;color:var(--ok);font-weight:600}.listen i{width:.625rem;height:.625rem;border-radius:50%;background:currentColor;display:inline-block}
+.row{padding:1rem 1.25rem}.who{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-subtle);margin:0 0 .25rem}
+.q{margin:0;font-weight:600}
+.ans{margin:0 1rem 1rem;padding:1rem 1.125rem;background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.75rem}
+.ans p{margin:0 0 .5rem}.ans ul{margin:0;padding-left:1.1rem;color:var(--ink-muted)}.ans li{margin:.2rem 0}
+.tag{font-size:.75rem;color:var(--accent);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 .5rem!important}
+section{padding:3.5rem 0;border-top:1px solid var(--rule)}
+h2{font:600 clamp(1.5rem,1rem + 1.6vw,1.875rem)/1.25 var(--font-serif);letter-spacing:-.02em;margin:0 0 .75rem;text-wrap:balance}
+.sub{color:var(--ink-muted);max-width:40rem;margin:0 0 2rem}
+.grid{display:grid;gap:1rem}@media(min-width:48rem){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:.875rem;padding:1.25rem}
+.card h3{font:600 1.125rem var(--font-sans);margin:0 0 .4rem}.card p{margin:0;color:var(--ink-muted)}
+.trust .card{background:transparent}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:1rem}
+ol.steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start}
+ol.steps li:before{content:counter(s);flex:none;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--accent-rule);display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums}
+code{font:.9375rem var(--font-mono);background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.375rem;padding:.1rem .4rem}
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--ink-muted);font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between}footer nav{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/" aria-label="secondchair home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g fill="var(--ink)"><rect x="5" y="19" width="10" height="26" rx="5"/><rect x="19" y="10" width="10" height="44" rx="5"/></g><g fill="var(--accent)"><rect x="37" y="18" width="22" height="10" rx="5"/><rect x="37" y="36" width="14" height="10" rx="5"/></g></svg>
+
+<span>secondchair</span></a>
+<nav aria-label="Main"><a href="#uses">Uses</a><a href="#trust">Trust</a><a href="#start">Install</a><a href="https://github.com/northstage/secondchair">GitHub</a><button type="button" id="theme" class="themebtn" aria-label="Colour theme">Theme: System</button></nav></header>
+<main>
+<div class="hero">
+<div>
+<h1>A second chair for any conversation where you have to answer questions live.</h1>
+<p class="lead">Secondchair listens to your call, with consent and a visible Listening state, and helps you answer as the questions come. It runs on your machine and it is open source.</p>
+<div class="btns"><a class="btn p" href="https://github.com/northstage/secondchair">Get it on GitHub</a><a class="btn s" href="#start">How to install</a></div>
+<p class="note">Free and open source, Apache-2.0.</p>
+</div>
+<div class="mock" role="img" aria-label="Example: during a call, a customer asks how long a change takes and where the site is hosted, and secondchair suggests an answer. Made-up data.">
+<div class="bar"><span>Call with Example Corp · Acme Web</span><span class="listen"><i></i>Listening</span></div>
+<div class="row"><p class="who">Customer</p><p class="q">How long would the change take, and where would it be hosted?</p></div>
+<div class="ans"><p class="tag">Suggested answer</p><p>The change is a small one, so about two working days after you approve the plan.</p><ul><li>Hosting stays where it is today</li><li>You see a preview before it goes live</li></ul></div>
+</div></div>
+
+<section id="uses"><h2>Three ways to use it</h2><p class="sub">The same assistant, whichever conversation you are in.</p>
+<div class="grid three">
+<div class="card"><h3>Calls with customers</h3><p>A customer asks about timeline, hosting, price or how a change would work. You get the question and a suggested answer while you are still talking.</p></div>
+<div class="card"><h3>Transcribe calls</h3><p>Turn a normal call into a transcript you can search, quote and send as a summary afterwards.</p></div>
+<div class="card"><h3>Meetings in the room</h3><p>Use the room microphone in an in-person meeting and get a transcript with speaker names.</p></div>
+</div><p class="note">Interview mode is there too, as one use among the others.</p></section>
+
+<section id="trust" class="trust"><h2>Built to be honest about listening</h2><p class="sub">An assistant that listens has to earn trust. These are rules of the project, not settings.</p>
+<div class="grid two">
+<div class="card"><h3>It never hides</h3><p>It does not hide itself from the people you talk to, from interviewers or from proctoring software.</p></div>
+<div class="card"><h3>Consent and a visible Listening state</h3><p>It needs consent before it listens, and it always shows when it is listening.</p></div>
+<div class="card"><h3>Everything stays local</h3><p>It runs on your machine, so a conversation does not leave it by default.</p></div>
+<div class="card"><h3>Open source, Apache-2.0</h3><p>Read the code, run it, change it. Contributions are welcome under a simple sign-off.</p></div>
+</div></section>
+
+<section id="start"><h2>Install</h2><p class="sub">You need Git and the GitHub command line. The README has the full steps for your system.</p>
+<ol class="steps"><li><div><strong>Get the code.</strong><br><code>gh repo clone northstage/secondchair</code></div></li><li><div><strong>Follow the README.</strong><br>It covers setup, your microphone and your first call.</div></li><li><div><strong>Ask before you listen.</strong><br>Tell the people on the call, then press Start and watch the Listening state.</div></li></ol></section>
+</main></div>
+<footer><div class="wrap"><span>secondchair is open source, Apache-2.0. Made by <a href="https://northstage.io">Northstage</a>.</span>
+<nav aria-label="Footer"><a href="https://github.com/northstage/secondchair">GitHub</a><a href="https://github.com/northstage/secondchair/blob/main/SECURITY.md">Security</a><a href="https://github.com/northstage/secondchair/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></nav></div></footer>
+<script>
+(function(){var root=document.documentElement,btn=document.getElementById("theme"),modes=["system","light","dark"],labels={system:"System",light:"Light",dark:"Dark"};
+function get(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:"system"}catch(e){return"system"}}
+function apply(m){if(m==="system")root.removeAttribute("data-theme");else root.dataset.theme=m;btn.textContent="Theme: "+labels[m];btn.setAttribute("aria-label","Colour theme: "+labels[m]+". Activate to change.");}
+btn.addEventListener("click",function(){var m=modes[(modes.indexOf(get())+1)%3];try{if(m==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",m)}catch(e){}apply(m)});
+apply(get());})();
+</script>
+</body></html>

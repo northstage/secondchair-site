@@ -1,0 +1,31 @@
+name: e2e-live
+on:
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://secondchair.northstage.io/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assets answer 200
+        run: |
+          for p in "" favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png og.png site.webmanifest; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 10 --retry-all-errors "${SITE_URL}${p}")
+            echo "$code /$p"; [ "$code" = 200 ] || exit 1
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Light, dark and auto switching on the live site
+        run: node tests/theme.e2e.mjs
